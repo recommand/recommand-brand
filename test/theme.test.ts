@@ -1,0 +1,96 @@
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { compile } from "@tailwindcss/node";
+import { THEME } from "../src/tokens.generated";
+
+const root = join(import.meta.dir, "..");
+
+/** WCAG 2 contrast ratio of two #RRGGBB colours. */
+function contrast(a: string, b: string): number {
+  const lum = (hex: string) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    }) as [number, number, number];
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+describe("colour roles", () => {
+  test("every role resolves to a hex colour in both modes", () => {
+    for (const mode of ["light", "dark"] as const) {
+      for (const [name, value] of Object.entries(THEME[mode])) {
+        expect(value, `${mode} ${name}`).toMatch(/^#[0-9A-F]{6}([0-9A-F]{2})?$/);
+      }
+    }
+  });
+
+  // Text pairs that must reach WCAG AA (4.5:1) for body text.
+  const PAIRS: [string, string][] = [
+    ["foreground", "background"],
+    ["muted-foreground", "background"],
+    ["muted-foreground", "muted"],
+    ["placeholder", "background"],
+    ["body", "background"],
+    ["primary-foreground", "primary"],
+    ["link", "background"],
+    ["warning-text", "warning-soft"],
+    ["body", "warning-soft"],
+    ["success", "success-soft"],
+  ];
+  for (const mode of ["light", "dark"] as const) {
+    for (const [fg, bg] of PAIRS) {
+      test(`${mode}: ${fg} on ${bg} reaches 4.5:1`, () => {
+        const t = THEME[mode] as Record<string, string>;
+        expect(contrast(t[fg]!, t[bg]!)).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});
+
+describe("theme.css", () => {
+  test("compiles with Tailwind and produces the expected utilities", async () => {
+    const input = `@import "tailwindcss" source(none);\n@import "../css/theme.css";`;
+    const compiler = await compile(input, { base: join(root, "test"), onDependency: () => {} });
+    const css = compiler.build([
+      "bg-background",
+      "text-muted-foreground",
+      "bg-success-soft",
+      "text-warning-text",
+      "bg-evergreen-900",
+      "text-app-body",
+      "h-control",
+      "rounded-lg",
+      "rounded-xl",
+      "rounded-2xl",
+      "shadow-md",
+      "shadow-product",
+      "text-app-micro",
+      "text-warning-foreground",
+      "font-mono",
+      "dark:bg-background",
+    ]);
+    expect(css).toContain(".bg-background");
+    expect(css).toContain(".text-app-body");
+    expect(css).toMatch(/--text-app-body--line-height:\s*20px/);
+    expect(css).toMatch(/--spacing-control:\s*36px/);
+    // shadcn's control step is 8px, containers 12px, and no rounded-* step goes beyond it.
+    expect(css).toMatch(/--radius-lg:\s*8px/);
+    expect(css).toMatch(/--radius-xl:\s*12px/);
+    expect(css).toMatch(/--radius-2xl:\s*12px/);
+    expect(css).toMatch(/--radius:\s*8px/);
+    expect(css).toContain("var(--shadow-near)");
+    expect(css).toContain(".text-warning-foreground");
+    expect(css).toMatch(/--text-app-micro--font-weight:\s*400/);
+    expect(css).toContain(".dark\\:bg-background");
+  });
+
+  test("has no numeric spacing steps in the Tailwind theme", () => {
+    // --spacing-4: 4px in @theme would make p-4 4px instead of 16px.
+    const theme = readFileSync(join(root, "css/theme.css"), "utf8").split("@theme {")[1]!;
+    expect(theme).not.toMatch(/--spacing-\d+:/);
+  });
+});

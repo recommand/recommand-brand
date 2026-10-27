@@ -1,0 +1,61 @@
+{
+  "name": "@recommand/brand",
+  "version": "1.0.0-alpha.0",
+  "description": "Recommand brand: design tokens, Tailwind/shadcn theme, fonts and logo.",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./css/theme.css",
+    "./fonts.css": "./css/fonts.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./fonts/register-pdf": "./src/fonts/register-pdf.ts",
+    "./fonts/*": "./fonts/*",
+    "./logo": "./src/logo/react.tsx",
+    "./logo/react": "./src/logo/react.tsx",
+    "./logo/react-pdf": "./src/logo/react-pdf.tsx",
+    "./logo/svg-string": "./src/logo/svg-string.ts",
+    "./logo/*.svg": "./logo/*.svg",
+    "./DESIGN.md": "./DESIGN.md"
+  },
+  "scripts": {
+    "build": "bun run build:tokens && bun run build:logo",
+    "build:tokens": "bun scripts/build-tokens.ts",
+    "build:logo": "bun scripts/build-logo.ts",
+    "check": "bun scripts/build-tokens.ts --check && bun scripts/build-logo.ts --check && bun run typecheck && bun test",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "@react-pdf/renderer": "^4.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@react-pdf/renderer": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@react-pdf/renderer": "^4.3.0",
+    "@tailwindcss/node": "^4.3.3",
+    "@types/bun": "latest",
+    "@types/react": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.0",
+    "@types/react-dom": "^19.0.0"
+  },
+  "files": [
+    "css",
+    "fonts",
+    "logo",
+    "src",
+    "tokens",
+    "DESIGN.md"
+  ]
+}
