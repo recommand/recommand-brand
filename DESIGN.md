@@ -80,6 +80,7 @@ colors:
   warning-foreground: "#8F550F"
   overlay: "#082A1F94"
   sidebar-muted-foreground: "#DDEFE599"
+  sidebar-border-strong: "#DDEFE533"
   status-positive: "#4ECB8E"
   status-attention: "#D98A2B"
   info-soft: "#F3F9F6"

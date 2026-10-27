@@ -86,6 +86,7 @@
   --warning-foreground: #8F550F;
   --overlay: #082A1F94;
   --sidebar-muted-foreground: #DDEFE599;
+  --sidebar-border-strong: #DDEFE533;
   --status-positive: #4ECB8E;
   --status-attention: #D98A2B;
   --info-soft: #F3F9F6;
@@ -270,6 +271,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-overlay: var(--overlay);
   --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
+  --color-sidebar-border-strong: var(--sidebar-border-strong);
   --color-status-positive: var(--status-positive);
   --color-status-attention: var(--status-attention);
   --color-info-soft: var(--info-soft);
@@ -304,6 +306,7 @@
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
   --sidebar-muted-foreground: #DDEFE599;
+  --sidebar-border-strong: #DDEFE533;
 }
 
 [data-sidebar-theme="evergreen"] {
@@ -322,6 +325,7 @@
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
   --sidebar-muted-foreground: #DDEFE599;
+  --sidebar-border-strong: #DDEFE533;
 }
 
 [data-sidebar-theme="ink"] {
@@ -340,6 +344,7 @@
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
   --sidebar-muted-foreground: #808D86;
+  --sidebar-border-strong: #DDEFE533;
 }
 
 [data-sidebar-theme="neutral"] {
@@ -358,6 +363,7 @@
   --sidebar-line: #E2E9E5;
   --sidebar-line-strong: #CAD4CE;
   --sidebar-muted-foreground: #5E6B64;
+  --sidebar-border-strong: #CAD4CE;
 }
 
 .dark [data-sidebar-theme="neutral"],
@@ -378,6 +384,7 @@
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
   --sidebar-muted-foreground: #808D86;
+  --sidebar-border-strong: #DDEFE533;
 }
 
 @theme {
@@ -651,6 +658,14 @@
   --text-table-head--line-height: 16px;
   --text-table-head--font-weight: 600;
   --text-table-head--letter-spacing: 0.06em;
+  --text-page-title: 28px;
+  --text-page-title--line-height: 36px;
+  --text-page-title--font-weight: 600;
+  --text-page-title--letter-spacing: -0.02em;
+  --text-kpi: 32px;
+  --text-kpi--line-height: 40px;
+  --text-kpi--font-weight: 600;
+  --text-kpi--letter-spacing: -0.03em;
 
   --spacing-control-sm: 32px;
   --spacing-control-web: 40px;
