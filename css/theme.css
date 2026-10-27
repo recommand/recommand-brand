@@ -84,9 +84,17 @@
   --disabled: #A4B0AA;
   --success-line: #D7F2E1;
   --warning-foreground: #8F550F;
+  --overlay: #082A1F94;
+  --sidebar-muted-foreground: #DDEFE599;
+  --status-positive: #4ECB8E;
+  --status-attention: #D98A2B;
+  --info-soft: #F3F9F6;
+  --info-line: #DDEFE5;
 
   /* shadcn/ui's base radius: controls. */
   --radius: 8px;
+  /* Table heads are set in capitals. */
+  --table-head-transform: uppercase;
 
   /* Primitive steps, for custom CSS. Utilities use the roles below. */
   --text-11: 11px;
@@ -179,6 +187,8 @@
   --disabled: #5E6B64;
   --success-line: #4ECB8E33;
   --warning-foreground: #E89E4D;
+  --info-soft: #FFFFFF14;
+  --info-line: #DDEFE533;
   color-scheme: dark;
 }
 
@@ -258,6 +268,12 @@
   --color-disabled: var(--disabled);
   --color-success-line: var(--success-line);
   --color-warning-foreground: var(--warning-foreground);
+  --color-overlay: var(--overlay);
+  --color-sidebar-muted-foreground: var(--sidebar-muted-foreground);
+  --color-status-positive: var(--status-positive);
+  --color-status-attention: var(--status-attention);
+  --color-info-soft: var(--info-soft);
+  --color-info-line: var(--info-line);
 
   --shadow-menu: 0 1px 2px var(--shadow-near), 0 8px 24px var(--shadow-far);
   --shadow-floating: 0 0 0 1px var(--shadow-ring), 0 18px 48px var(--shadow-overlay);
@@ -287,6 +303,7 @@
   --sidebar-active: #FFFFFF14;
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
+  --sidebar-muted-foreground: #DDEFE599;
 }
 
 [data-sidebar-theme="evergreen"] {
@@ -304,6 +321,7 @@
   --sidebar-active: #FFFFFF14;
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
+  --sidebar-muted-foreground: #DDEFE599;
 }
 
 [data-sidebar-theme="ink"] {
@@ -321,6 +339,7 @@
   --sidebar-active: #FFFFFF14;
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
+  --sidebar-muted-foreground: #808D86;
 }
 
 [data-sidebar-theme="neutral"] {
@@ -338,6 +357,7 @@
   --sidebar-active: #FFFFFF;
   --sidebar-line: #E2E9E5;
   --sidebar-line-strong: #CAD4CE;
+  --sidebar-muted-foreground: #5E6B64;
 }
 
 .dark [data-sidebar-theme="neutral"],
@@ -357,6 +377,7 @@
   --sidebar-active: #FFFFFF14;
   --sidebar-line: #DDEFE51A;
   --sidebar-line-strong: #DDEFE533;
+  --sidebar-muted-foreground: #808D86;
 }
 
 @theme {
@@ -456,6 +477,8 @@
   --color-disabled-dark: #5E6B64;
   --color-success-line-dark: #4ECB8E33;
   --color-warning-foreground-dark: #E89E4D;
+  --color-info-soft-dark: #FFFFFF14;
+  --color-info-line-dark: #DDEFE533;
 
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -614,6 +637,16 @@
   --tracking-pill: 0.02em;
   --tracking-table-head: 0.06em;
   --tracking-heading: -0.02em;
+
+  /* Generic names a brand-neutral UI kit reads (its theme contract). */
+  --font-weight-button: 600;
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  --text-micro--font-weight: 400;
+  --text-table-head: 11px;
+  --text-table-head--line-height: 16px;
+  --text-table-head--font-weight: 600;
+  --text-table-head--letter-spacing: 0.06em;
 
   --spacing-control-sm: 32px;
   --spacing-control-web: 40px;

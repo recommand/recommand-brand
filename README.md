@@ -50,6 +50,11 @@ light pages (`text-body-dark`, `border-line-strong-dark`). Products that let
 customers theme the sidebar set `data-sidebar-theme` to `neutral`, `deep`,
 `evergreen` or `ink` on an ancestor.
 
+The theme also sets the generic names a brand-neutral UI kit can read
+(`overlay`, `status-positive`, `status-attention`, `info-soft`, `info-line`,
+`sidebar-muted-foreground`, `font-button`, `text-micro`, `text-table-head`),
+as aliases of the roles above.
+
 `theme.css` also contains the base layer shadcn/ui expects: borders in the
 border colour, a solid 2px focus ring, the page colours on `body`, 600
 headings, mono for code and the placeholder colour. If your project already has one from `shadcn init`,
