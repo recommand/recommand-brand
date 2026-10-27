@@ -378,7 +378,7 @@ export const TOKENS = [
     "name": "--color-surface",
     "type": "color",
     "value": "var(--color-neutral-50)",
-    "description": "Second layer: explanatory sections, app canvas, table headers, quiet notes."
+    "description": "Second layer: explanatory sections, app canvas, quiet notes, a table head inside a card."
   },
   {
     "name": "--color-card",
@@ -402,7 +402,7 @@ export const TOKENS = [
     "name": "--color-active",
     "type": "color",
     "value": "var(--color-evergreen-50)",
-    "description": "Selected row or option on white, with evergreen text. On neutral 50 use a white plate with a line; on deep use sidebar-active."
+    "description": "Selected row, item, chip or option on white (an evergreen 50 tint). On neutral 50 use a white plate with a line; on deep use sidebar-active."
   },
   {
     "name": "--color-line",
@@ -600,7 +600,7 @@ export const TOKENS = [
     "name": "--color-surface-dark",
     "type": "color",
     "value": "var(--color-graphite-860)",
-    "description": "Second layer: explanatory sections, app canvas, table headers, quiet notes (dark)."
+    "description": "Second layer: explanatory sections, app canvas, quiet notes, a table head inside a card (dark)."
   },
   {
     "name": "--color-popover-dark",
@@ -1173,6 +1173,36 @@ export const TOKENS = [
     "description": "Social images (1200 wide): display."
   },
   {
+    "name": "--text-deck-eyebrow",
+    "type": "fontSize",
+    "value": "var(--text-18)",
+    "description": "Slides (1920 wide): eyebrow, 600, +0.08em, uppercase."
+  },
+  {
+    "name": "--text-deck-h1",
+    "type": "fontSize",
+    "value": "var(--text-64)",
+    "description": "Slides (1920 wide): slide title, 600, tracking tight."
+  },
+  {
+    "name": "--text-deck-body",
+    "type": "fontSize",
+    "value": "var(--text-28)",
+    "description": "Slides (1920 wide): body text."
+  },
+  {
+    "name": "--text-social-eyebrow",
+    "type": "fontSize",
+    "value": "var(--text-15)",
+    "description": "Social images (1200 wide): eyebrow, 600, +0.08em, uppercase."
+  },
+  {
+    "name": "--text-social-body",
+    "type": "fontSize",
+    "value": "var(--text-22)",
+    "description": "Social images (1200 wide): body text."
+  },
+  {
     "name": "--font-weight-regular",
     "type": "fontWeight",
     "value": "400",
@@ -1539,6 +1569,36 @@ export const TOKENS = [
     "description": "Social images (1200 wide): display."
   },
   {
+    "name": "--leading-deck-eyebrow",
+    "type": "lineHeight",
+    "value": "var(--leading-24)",
+    "description": "Slides (1920 wide): eyebrow, 600, +0.08em, uppercase."
+  },
+  {
+    "name": "--leading-deck-h1",
+    "type": "lineHeight",
+    "value": "var(--leading-68)",
+    "description": "Slides (1920 wide): slide title, 600, tracking tight."
+  },
+  {
+    "name": "--leading-deck-body",
+    "type": "lineHeight",
+    "value": "var(--leading-40)",
+    "description": "Slides (1920 wide): body text."
+  },
+  {
+    "name": "--leading-social-eyebrow",
+    "type": "lineHeight",
+    "value": "var(--leading-20)",
+    "description": "Social images (1200 wide): eyebrow, 600, +0.08em, uppercase."
+  },
+  {
+    "name": "--leading-social-body",
+    "type": "lineHeight",
+    "value": "var(--leading-32)",
+    "description": "Social images (1200 wide): body text."
+  },
+  {
     "name": "--spacing-2",
     "type": "spacing",
     "value": "2px",
@@ -1665,6 +1725,12 @@ export const TOKENS = [
     "description": "Product: table row (48)."
   },
   {
+    "name": "--spacing-table-row-compact",
+    "type": "spacing",
+    "value": "var(--spacing-40)",
+    "description": "Product: compact row in dashboard lists (40)."
+  },
+  {
     "name": "--spacing-section",
     "type": "spacing",
     "value": "var(--spacing-96)",
@@ -1719,6 +1785,12 @@ export const TOKENS = [
     "description": "Product: drawer width (400)."
   },
   {
+    "name": "--spacing-drawer-head",
+    "type": "spacing",
+    "value": "56px",
+    "description": "Product: drawer head (56)."
+  },
+  {
     "name": "--spacing-tabs",
     "type": "spacing",
     "value": "40px",
@@ -1752,7 +1824,7 @@ export const TOKENS = [
     "name": "--radius-full",
     "type": "radius",
     "value": "9999px",
-    "description": "Avatars and switches only. No pill-shaped buttons or badges."
+    "description": "People avatars, switches, radios, slider and scrollbar thumbs only. No pill-shaped buttons or badges."
   }
 ] as const;
 
@@ -1904,7 +1976,7 @@ export const THEME = {
     "secondary-foreground": "#ECF1EE",
     "muted": "#171C1A",
     "muted-foreground": "#808D86",
-    "accent": "#FFFFFF0A",
+    "accent": "#FFFFFF14",
     "accent-foreground": "#ECF1EE",
     "destructive": "#EF938E",
     "border": "#DDEFE51A",
@@ -1968,6 +2040,16 @@ export const THEME = {
     "success-line": "#4ECB8E33",
     "warning-foreground": "#E89E4D"
   },
+} as const;
+
+/** Translucent sidebar roles flattened onto deep (#082A1F), for email and PDF. */
+export const ON_DEEP = {
+  "sidebar-text": "#B2C8BD",
+  "sidebar-label": "#88A096",
+  "sidebar-disabled": "#5D796E",
+  "sidebar-line-strong": "#335147",
+  "sidebar-line": "#1E3E33",
+  "sidebar-active": "#1B3B31"
 } as const;
 
 /** Type roles: family, size, line height, weight, tracking and case. */
@@ -2258,6 +2340,46 @@ export const TYPE = {
     "lineHeight": "84px",
     "fontWeight": 600,
     "letterSpacing": "-0.045em",
+    "uppercase": false
+  },
+  "deck-eyebrow": {
+    "fontFamily": "Schibsted Grotesk",
+    "size": "18px",
+    "lineHeight": "24px",
+    "fontWeight": 600,
+    "letterSpacing": "0.08em",
+    "uppercase": true
+  },
+  "deck-h1": {
+    "fontFamily": "Schibsted Grotesk",
+    "size": "64px",
+    "lineHeight": "68px",
+    "fontWeight": 600,
+    "letterSpacing": "-0.035em",
+    "uppercase": false
+  },
+  "deck-body": {
+    "fontFamily": "Schibsted Grotesk",
+    "size": "28px",
+    "lineHeight": "40px",
+    "fontWeight": 400,
+    "letterSpacing": "0em",
+    "uppercase": false
+  },
+  "social-eyebrow": {
+    "fontFamily": "Schibsted Grotesk",
+    "size": "15px",
+    "lineHeight": "20px",
+    "fontWeight": 600,
+    "letterSpacing": "0.08em",
+    "uppercase": true
+  },
+  "social-body": {
+    "fontFamily": "Schibsted Grotesk",
+    "size": "22px",
+    "lineHeight": "32px",
+    "fontWeight": 400,
+    "letterSpacing": "0em",
     "uppercase": false
   }
 } as const;

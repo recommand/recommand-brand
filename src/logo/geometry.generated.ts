@@ -64,5 +64,5 @@ export const APP_ICONS = {
     "mark": "#0E3B2C"
   }
 } as const;
-export const APP_ICON_SIZES = [16,32,180,512] as const;
+export const APP_ICON_SIZES = [16,32,180,192,512] as const;
 export const APP_ICON_RADIUS = 0.22;

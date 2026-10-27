@@ -6,11 +6,14 @@ shadcn/ui, the brand fonts and the logo. The rules for using them are in
 
 ## Install
 
-The package is distributed from Git. Pin a tag so updates are deliberate:
+The package is distributed from Git. Pin a commit so updates are deliberate:
 
 ```json
-"@recommand/brand": "github:recommand/recommand-brand#v1.0.0-alpha.0"
+"@recommand/brand": "github:recommand/recommand-brand#<commit>"
 ```
+
+In a Bun or npm workspace you can also add the repository as a git submodule
+under `packages/` and depend on it with `"@recommand/brand": "workspace:*"`.
 
 ## Use
 
@@ -35,13 +38,21 @@ It also adds Tailwind theme variables for the colour ladders
 The theme targets shadcn/ui on Base UI in the nova and mira styles. Those
 components use `rounded-lg` and `rounded-md` for controls and `rounded-xl` and
 up for containers, so `rounded-sm` is 4px, `rounded-md` and `rounded-lg` are
-8px, and `rounded-xl` and up are 12px; `--radius` is 8px. A few stock
-components draw data marks rounded (progress, slider track, skeleton); give
-them `rounded-none` to follow the brand.
+8px, and `rounded-xl` and up are 12px; `--radius` is 8px.
+
+Stock shadcn/ui components still carry some of their own classes that a theme
+cannot reach (button height and weight, the invalid colour, popup radius,
+table head, data marks, overlays). DESIGN.md, under "Using shadcn/ui", lists
+the change per component. Our secondary button is shadcn's `outline` variant.
+
+Every colour role with a dark value is also a fixed utility for dark bands on
+light pages (`text-body-dark`, `border-line-strong-dark`). Products that let
+customers theme the sidebar set `data-sidebar-theme` to `neutral`, `deep`,
+`evergreen` or `ink` on an ancestor.
 
 `theme.css` also contains the base layer shadcn/ui expects: borders in the
-border colour, the page colours on `body`, 600 headings, mono for code and
-the placeholder colour. If your project already has one from `shadcn init`,
+border colour, a solid 2px focus ring, the page colours on `body`, 600
+headings, mono for code and the placeholder colour. If your project already has one from `shadcn init`,
 remove it.
 
 ### Tokens in TypeScript
@@ -49,11 +60,12 @@ remove it.
 For PDF, email and image rendering, where CSS variables are not available:
 
 ```ts
-import { THEME, PALETTE, TYPE } from "@recommand/brand";
+import { ON_DEEP, THEME, PALETTE, TYPE } from "@recommand/brand";
 
 THEME.light.primary;          // "#0E3B2C"
 THEME.dark["muted-foreground"]; // "#808D86"
 TYPE["app-body"];             // { size: "14px", lineHeight: "20px" }
+ON_DEEP["sidebar-label"];     // "#88A096", frost 60% flattened onto deep
 ```
 
 ### Logo
@@ -73,9 +85,10 @@ SVG files under `@recommand/brand/logo/*.svg`.
 ### App icons and favicons
 
 `logo/icons/` holds the tiles (`recommand`, `console`, `platform`, `docs`) at
-16, 32, 180 and 512, and `favicon.svg`, the bare mark that follows the
+16, 32, 180, 192 and 512, and `favicon.svg`, the bare mark that follows the
 browser's colour scheme. Use the 16 and 32 tiles for favicons, 180 as the
-Apple touch icon and 512 for web app manifests and social avatars. Each size
+Apple touch icon, 192 and 512 for web app manifests and 512 for social
+avatars. Each size
 is drawn separately, because the mark grows at small sizes.
 
 ```html

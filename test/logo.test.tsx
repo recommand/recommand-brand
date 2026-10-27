@@ -50,6 +50,10 @@ describe("app icons", () => {
     }
   });
 
+  test("ships the manifest size 192", () => {
+    expect(APP_ICON_SIZES).toContain(192);
+  });
+
   test("product tiles take their sidebar colour", () => {
     expect(icon("console-32.svg")).toContain(`fill="${THEME.light.sidebar}"`);
     expect(icon("recommand-32.svg")).toContain(`fill="${THEME.light.primary}"`);

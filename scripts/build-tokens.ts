@@ -79,7 +79,9 @@ const SHADCN: Record<string, [string, string]> = {
   "secondary-foreground": pair("ink"),
   muted: pair("surface"),
   "muted-foreground": pair("muted-foreground"),
-  accent: pair("hover"),
+  // The menu highlight marks the keyboard selection, so in dark mode it takes the
+  // active step (white 8%); the translucent hover step is too faint on a popover.
+  accent: pair("hover", "active-dark"),
   "accent-foreground": pair("ink"),
   destructive: pair("destructive"),
   border: pair("line"),
@@ -234,7 +236,12 @@ const ROLE_STYLE: Record<string, { weight: Weight; tracking?: string; mono?: tru
   "mono-data-sm": { weight: 400, mono: true },
   "mono-pill": { weight: 600, tracking: "--tracking-pill", mono: true, uppercase: true },
   "deck-display": { weight: 600, tracking: "--tracking-display" },
+  "deck-eyebrow": { weight: 600, tracking: "--tracking-eyebrow", uppercase: true },
+  "deck-h1": { weight: 600, tracking: "--tracking-tight" },
+  "deck-body": { weight: 400 },
   "social-display": { weight: 600, tracking: "--tracking-display" },
+  "social-eyebrow": { weight: 600, tracking: "--tracking-eyebrow", uppercase: true },
+  "social-body": { weight: 400 },
 };
 
 /** Type roles: `--text-<role>` with a matching `--leading-<role>`. */
@@ -314,6 +321,82 @@ for (const name of Object.keys(FONT_STACK)) {
   if (!FONT_STACK[name]!.includes(family)) throw new Error(`${name} in tokens.json is ${family}; update FONT_STACK`);
 }
 
+/**
+ * Fixed dark values as their own utilities (`text-body-dark`,
+ * `border-line-strong-dark`), for deep and ink parts of a light page such as
+ * a site band, a footer or a code card. They do not switch with the mode.
+ */
+const SEMANTIC_DARK = Object.entries(SEMANTIC).filter(([, [light, dark]]) => light !== dark);
+const FIXED_DARK: [string, string][] = SEMANTIC_DARK.map(([name, [, dark]]) => [`--color-${name}-dark`, resolve(dark)]);
+
+/**
+ * Sidebar themes. A product may let its customers choose the colour of the
+ * sidebar; a theme sets only the sidebar variables, never the work area. On
+ * the green grounds the sidebar uses frost text; on ink and neutral it uses
+ * the neutral ladder. Selected with `data-sidebar-theme` on any ancestor.
+ */
+type SidebarVars = Record<string, string>;
+const SIDEBAR_FROST: SidebarVars = {
+  sidebar: "--color-evergreen-950",
+  "sidebar-foreground": "--color-sidebar-text",
+  "sidebar-primary": "--color-evergreen-100",
+  "sidebar-primary-foreground": "--color-evergreen-950",
+  "sidebar-accent": "--color-sidebar-active",
+  "sidebar-accent-foreground": "--color-white",
+  "sidebar-border": "--color-sidebar-line",
+  "sidebar-ring": "--color-sidebar-ring",
+  "sidebar-text": "--color-sidebar-text",
+  "sidebar-label": "--color-sidebar-label",
+  "sidebar-disabled": "--color-sidebar-disabled",
+  "sidebar-active": "--color-sidebar-active",
+  "sidebar-line": "--color-sidebar-line",
+  "sidebar-line-strong": "--color-sidebar-line-strong",
+};
+const SIDEBAR_NEUTRAL_DARK: SidebarVars = {
+  ...SIDEBAR_FROST,
+  "sidebar-foreground": "--color-neutral-300",
+  "sidebar-primary": "--color-neutral-100",
+  "sidebar-primary-foreground": "--color-neutral-900",
+  "sidebar-text": "--color-neutral-300",
+  "sidebar-label": "--color-neutral-500",
+  "sidebar-disabled": "--color-neutral-600",
+};
+const SIDEBAR_THEMES: [string, SidebarVars][] = [
+  [`[data-sidebar-theme="deep"]`, SIDEBAR_FROST],
+  [`[data-sidebar-theme="evergreen"]`, { ...SIDEBAR_FROST, sidebar: "--color-evergreen-900", "sidebar-primary-foreground": "--color-evergreen-900" }],
+  [`[data-sidebar-theme="ink"]`, { ...SIDEBAR_NEUTRAL_DARK, sidebar: "--color-neutral-900" }],
+  [
+    `[data-sidebar-theme="neutral"]`,
+    {
+      sidebar: "--color-surface",
+      "sidebar-foreground": "--color-body",
+      "sidebar-primary": "--color-primary",
+      "sidebar-primary-foreground": "--color-on-primary",
+      "sidebar-accent": "--color-background",
+      "sidebar-accent-foreground": "--color-ink",
+      "sidebar-border": "--color-line",
+      "sidebar-ring": "--color-ring",
+      "sidebar-text": "--color-body",
+      "sidebar-label": "--color-muted-foreground",
+      "sidebar-disabled": "--color-disabled",
+      "sidebar-active": "--color-background",
+      "sidebar-line": "--color-line",
+      "sidebar-line-strong": "--color-line-strong",
+    },
+  ],
+  // The neutral theme is the light default; in dark mode it becomes graphite.
+  [
+    `.dark [data-sidebar-theme="neutral"],\n[data-theme="dark"] [data-sidebar-theme="neutral"],\n[data-sidebar-theme="neutral"]:where(.dark, [data-theme="dark"])`,
+    { ...SIDEBAR_NEUTRAL_DARK, sidebar: "--color-graphite-850" },
+  ],
+];
+for (const [, vars] of SIDEBAR_THEMES) {
+  for (const [name, token] of Object.entries(vars)) {
+    if (!(name in SEMANTIC)) throw new Error(`Sidebar theme sets ${name}, which is not a theme variable`);
+    resolve(token);
+  }
+}
+
 /* ---------- css/theme.css ---------- */
 
 const lines = (entries: [string, string][], indent = "  ") =>
@@ -357,8 +440,15 @@ ${lines(Object.keys(SEMANTIC).map((name) => [`--color-${name}`, `var(--${name})`
 ${lines(Object.entries(SHADOWS))}
 }
 
+${SIDEBAR_THEMES.map(
+  ([selector, vars]) => `${selector} {\n${lines(Object.entries(vars).map(([name, token]) => [`--${name}`, resolve(token)]))}\n}`,
+).join("\n\n")}
+
 @theme {
 ${lines(LADDER.map((n) => [n, resolve(n)]))}
+
+  /* Dark values that do not switch with the mode, for dark bands on light pages. */
+${lines(FIXED_DARK)}
 
 ${lines(Object.entries(FONT_STACK))}
 ${lines(byType("fontWeight").map((t) => [t.name, resolve(t.name)]))}
@@ -388,7 +478,12 @@ ${lines(Object.entries(RADIUS))}
   ::before,
   ::after {
     border-color: var(--border);
-    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-color: var(--ring);
+  }
+  /* Focus is a solid 2px ring, never a border colour change. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   body {
     background-color: var(--background);
@@ -417,6 +512,19 @@ ${lines(Object.entries(RADIUS))}
 /* ---------- src/tokens.generated.ts ---------- */
 
 const hexOf = (name: string) => resolve(name).toUpperCase();
+
+/**
+ * Translucent sidebar roles flattened onto deep, for email and PDF, where
+ * transparency is not blended.
+ */
+function flatten(fg: string, bg: string): string {
+  const ch = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+  const alpha = fg.length === 9 ? ch(fg, 3) / 255 : 1;
+  const mix = [0, 1, 2].map((i) => Math.round(ch(fg, i) * alpha + ch(bg, i) * (1 - alpha)));
+  return `#${mix.map((n) => n.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
+}
+const ON_DEEP_ROLES = ["sidebar-text", "sidebar-label", "sidebar-disabled", "sidebar-line-strong", "sidebar-line", "sidebar-active"];
+const onDeep = Object.fromEntries(ON_DEEP_ROLES.map((role) => [role, flatten(hexOf(color(role)), hexOf("--color-sidebar"))]));
 const theme = (mode: 0 | 1) =>
   Object.fromEntries(Object.entries(SEMANTIC).map(([name, p]) => [name, hexOf(p[mode])]));
 
@@ -434,6 +542,9 @@ export const THEME = {
   dark: ${JSON.stringify(theme(1), null, 2).replace(/\n/g, "\n  ")},
 } as const;
 
+/** Translucent sidebar roles flattened onto deep (#082A1F), for email and PDF. */
+export const ON_DEEP = ${JSON.stringify(onDeep, null, 2)} as const;
+
 /** Type roles: family, size, line height, weight, tracking and case. */
 export const TYPE = ${JSON.stringify(
   Object.fromEntries(
@@ -450,33 +561,38 @@ export const TYPE = ${JSON.stringify(
 /* ---------- DESIGN.md front matter (google-labs-code/design.md format) ---------- */
 
 const q = (v: string | number) => (typeof v === "number" ? String(v) : JSON.stringify(v));
-const SEMANTIC_DARK = Object.entries(SEMANTIC).filter(([, [light, dark]]) => light !== dark);
 
 /** Component tokens: the recurring pieces, in light mode. Values reference the groups above. */
 const COMPONENTS: Record<string, Record<string, string>> = {
-  "button-primary": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.app-button}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "16px" },
-  "button-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-button}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "16px" },
-  "button-destructive": { backgroundColor: "{colors.background}", textColor: "{colors.destructive}", borderColor: "{colors.destructive-soft}", typography: "{typography.app-button}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "16px" },
-  "button-small-primary": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.app-button-sm}", rounded: "{rounded.md}", height: "{spacing.control-sm}", padding: "12px" },
-  "button-small-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-button-sm}", rounded: "{rounded.md}", height: "{spacing.control-sm}", padding: "12px" },
-  "button-web": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.web-button}", rounded: "{rounded.md}", height: "{spacing.control-web}", padding: "16px" },
-  "button-web-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.web-button}", rounded: "{rounded.md}", height: "{spacing.control-web}", padding: "16px" },
-  "button-web-lg": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.web-button-lg}", rounded: "{rounded.md}", height: "{spacing.control-web-lg}", padding: "24px" },
-  "button-web-lg-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.web-button-lg}", rounded: "{rounded.md}", height: "{spacing.control-web-lg}", padding: "24px" },
-  input: { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-body}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "12px" },
-  "input-invalid": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.warning}", typography: "{typography.app-body}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "12px" },
-  "input-large": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-body}", rounded: "{rounded.md}", height: "{spacing.control-lg}", padding: "12px" },
+  "button-primary": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.app-button}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "0px 16px" },
+  "button-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-button}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "0px 16px" },
+  "button-destructive": { backgroundColor: "{colors.background}", textColor: "{colors.destructive}", borderColor: "{colors.destructive-soft}", typography: "{typography.app-button}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "0px 16px" },
+  "button-small-primary": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.app-button-sm}", rounded: "{rounded.md}", height: "{spacing.control-sm}", padding: "0px 12px" },
+  "button-small-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-button-sm}", rounded: "{rounded.md}", height: "{spacing.control-sm}", padding: "0px 12px" },
+  "button-small-destructive": { backgroundColor: "{colors.background}", textColor: "{colors.destructive}", borderColor: "{colors.destructive-soft}", typography: "{typography.app-button-sm}", rounded: "{rounded.md}", height: "{spacing.control-sm}", padding: "0px 12px" },
+  "button-web": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.web-button}", rounded: "{rounded.md}", height: "{spacing.control-web}", padding: "0px 16px" },
+  "button-web-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.web-button}", rounded: "{rounded.md}", height: "{spacing.control-web}", padding: "0px 16px" },
+  "button-web-lg": { backgroundColor: "{colors.primary}", textColor: "{colors.primary-foreground}", typography: "{typography.web-button-lg}", rounded: "{rounded.md}", height: "{spacing.control-web-lg}", padding: "0px 24px" },
+  "button-web-lg-secondary": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.web-button-lg}", rounded: "{rounded.md}", height: "{spacing.control-web-lg}", padding: "0px 24px" },
+  input: { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-body}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "0px 12px" },
+  "input-invalid": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.warning}", typography: "{typography.app-body}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "0px 12px" },
+  "input-large": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.input}", typography: "{typography.app-body}", rounded: "{rounded.md}", height: "{spacing.control-lg}", padding: "0px 12px" },
   card: { backgroundColor: "{colors.card}", textColor: "{colors.foreground}", borderColor: "{colors.border}", rounded: "{rounded.lg}", padding: "{spacing.card}" },
   "card-selectable-selected": { backgroundColor: "{colors.active}", textColor: "{colors.foreground}", borderColor: "{colors.primary}", rounded: "{rounded.lg}", padding: "{spacing.card}" },
   popover: { backgroundColor: "{colors.popover}", textColor: "{colors.foreground}", rounded: "{rounded.lg}", padding: "4px" },
+  tooltip: { backgroundColor: "{colors.foreground}", textColor: "{colors.background}", typography: "{typography.app-caption}", rounded: "{rounded.md}", padding: "4px 8px" },
   "menu-item": { textColor: "{colors.foreground}", typography: "{typography.app-body}", rounded: "{rounded.md}", padding: "8px 12px" },
   "segmented-control": { backgroundColor: "{colors.muted}", rounded: "{rounded.md}", height: "{spacing.control}", padding: "2px" },
   "segmented-control-active": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.border}", typography: "{typography.app-small}", rounded: "6px", height: "{spacing.control-sm}" },
   drawer: { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", width: "{spacing.drawer}", padding: "20px 24px" },
+  "drawer-head": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", typography: "{typography.app-panel-title}", borderColor: "{colors.border}", height: "{spacing.drawer-head}", padding: "0px 24px" },
   badge: { backgroundColor: "{colors.secondary}", textColor: "{colors.foreground}", typography: "{typography.app-badge}", rounded: "{rounded.sm}", padding: "2px 8px" },
-  "badge-counter": { backgroundColor: "{colors.warning}", textColor: "{colors.foreground}", typography: "{typography.app-micro}", rounded: "{rounded.sm}", padding: "2px 6px" },
+  "badge-outline": { textColor: "{colors.muted-foreground}", borderColor: "{colors.border}", typography: "{typography.app-table-head}", rounded: "{rounded.sm}", padding: "2px 4px" },
+  "badge-counter": { backgroundColor: "{colors.secondary}", textColor: "{colors.foreground}", typography: "{typography.app-micro}", rounded: "{rounded.sm}", padding: "2px 6px" },
+  "badge-counter-action": { backgroundColor: "{colors.warning}", textColor: "{colors.foreground}", typography: "{typography.app-micro}", rounded: "{rounded.sm}", padding: "2px 6px" },
   "badge-counter-sidebar": { backgroundColor: "{colors.sidebar-line-strong}", textColor: "{colors.white}", typography: "{typography.app-micro}", rounded: "{rounded.sm}", padding: "2px 6px" },
-  "method-pill": { backgroundColor: "{colors.evergreen-100}", textColor: "{colors.evergreen-950}", typography: "{typography.mono-pill}", rounded: "{rounded.sm}", padding: "2px 6px" },
+  "method-pill": { backgroundColor: "{colors.evergreen-100}", textColor: "{colors.evergreen-950}", typography: "{typography.mono-pill}", rounded: "{rounded.sm}", height: "18px", padding: "1px 6px" },
+  "method-pill-dark": { backgroundColor: "#DDEFE524", textColor: "{colors.evergreen-100}", typography: "{typography.mono-pill}", rounded: "{rounded.sm}", height: "18px", padding: "1px 6px" },
   "table-head": { backgroundColor: "{colors.background}", textColor: "{colors.muted-foreground}", borderColor: "{colors.border}", typography: "{typography.app-table-head}", height: "{spacing.table-head}" },
   "table-row": { backgroundColor: "{colors.background}", textColor: "{colors.foreground}", borderColor: "{colors.border}", typography: "{typography.app-body}", height: "{spacing.table-row}" },
   "table-row-selected": { backgroundColor: "{colors.active}", textColor: "{colors.foreground}", height: "{spacing.table-row}" },
