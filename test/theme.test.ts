@@ -58,6 +58,29 @@ describe("flattened colours", () => {
   });
 });
 
+describe("generic theme contract", () => {
+  const css = readFileSync(join(root, "css/theme.css"), "utf-8");
+  test.each([
+    "--color-overlay",
+    "--color-sidebar-muted-foreground",
+    "--color-status-normal",
+    "--color-status-positive",
+    "--color-status-attention",
+    "--color-info-soft",
+    "--color-info-line",
+    "--color-warning-foreground",
+    "--font-weight-button",
+    "--text-micro",
+    "--text-table-head",
+    "--table-head-transform",
+    "--spacing-control",
+    "--spacing-table-head",
+    "--spacing-topbar",
+  ])("sets %s", (name) => {
+    expect(css).toContain(`${name}:`);
+  });
+});
+
 describe("theme.css", () => {
   test("compiles with Tailwind and produces the expected utilities", async () => {
     const input = `@import "tailwindcss" source(none);\n@import "../css/theme.css";`;

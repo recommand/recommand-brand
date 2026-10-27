@@ -153,6 +153,12 @@ const EXTRA_ROLES = [
 const ALIASES: Record<string, string> = {
   // shadcn components written for a warning colour use this name.
   "warning-foreground": "warning-text",
+  // Generic names a brand-neutral UI kit reads (its theme contract).
+  overlay: "scrim",
+  "sidebar-muted-foreground": "sidebar-label",
+  "status-positive": "signal",
+  "status-attention": "warning",
+  "info-soft": "active",
 };
 
 /** Colour ladders: everything named `--color-<family>-<step>` plus white. */
@@ -169,6 +175,8 @@ for (const [alias, role] of Object.entries(ALIASES)) {
   if (alias in SEMANTIC) throw new Error(`Alias ${alias} collides with a role`);
   SEMANTIC[alias] = pair(role);
 }
+// The info notice border: evergreen 100 on light grounds, the strong dark line on dark ones.
+SEMANTIC["info-line"] = pair("evergreen-100", "line-strong-dark");
 for (const [light, dark] of Object.values(SEMANTIC)) {
   resolve(light);
   resolve(dark);
@@ -397,6 +405,18 @@ for (const [, vars] of SIDEBAR_THEMES) {
   }
 }
 
+/** A type role re-exposed under a generic name. */
+function contractType(name: string, role: string): string {
+  const r = typeRoles.find((t) => t.role === role);
+  if (!r) throw new Error(`Unknown type role ${role}`);
+  return [
+    `  --text-${name}: ${r.size};`,
+    `  --text-${name}--line-height: ${r.leading};`,
+    `  --text-${name}--font-weight: ${r.weight};`,
+    ...(r.tracking !== "0em" ? [`  --text-${name}--letter-spacing: ${r.tracking};`] : []),
+  ].join("\n");
+}
+
 /* ---------- css/theme.css ---------- */
 
 const lines = (entries: [string, string][], indent = "  ") =>
@@ -417,6 +437,8 @@ ${lines(Object.entries(SEMANTIC).map(([name, [light]]) => [`--${name}`, resolve(
 
   /* shadcn/ui's base radius: controls. */
   --radius: ${resolve("--radius-md")};
+  /* Table heads are set in capitals. */
+  --table-head-transform: uppercase;
 
   /* Primitive steps, for custom CSS. Utilities use the roles below. */
 ${lines(primitiveSizes.map((t) => [t.name, resolve(t.name)]))}
@@ -441,7 +463,13 @@ ${lines(Object.entries(SHADOWS))}
 }
 
 ${SIDEBAR_THEMES.map(
-  ([selector, vars]) => `${selector} {\n${lines(Object.entries(vars).map(([name, token]) => [`--${name}`, resolve(token)]))}\n}`,
+  ([selector, vars]) =>
+    `${selector} {\n${lines(
+      [...Object.entries(vars), ["sidebar-muted-foreground", vars["sidebar-label"]] as [string, string]].map(([name, token]) => [
+        `--${name}`,
+        resolve(token),
+      ]),
+    )}\n}`,
 ).join("\n\n")}
 
 @theme {
@@ -465,6 +493,11 @@ ${typeRoles
   .join("\n")}
 
 ${lines(byType("letterSpacing").map((t) => [t.name, resolve(t.name)]))}
+
+  /* Generic names a brand-neutral UI kit reads (its theme contract). */
+  --font-weight-button: ${BUTTON_WEIGHT};
+${contractType("micro", "app-micro")}
+${contractType("table-head", "app-table-head")}
 
 ${lines(namedSpacing.map((t) => [t.name, resolve(t.name)]))}
 

@@ -1961,7 +1961,13 @@ export const THEME = {
     "placeholder": "#5E6B64",
     "disabled": "#A4B0AA",
     "success-line": "#D7F2E1",
-    "warning-foreground": "#8F550F"
+    "warning-foreground": "#8F550F",
+    "overlay": "#082A1F94",
+    "sidebar-muted-foreground": "#DDEFE599",
+    "status-positive": "#4ECB8E",
+    "status-attention": "#D98A2B",
+    "info-soft": "#F3F9F6",
+    "info-line": "#DDEFE5"
   },
   dark: {
     "background": "#131716",
@@ -2038,7 +2044,13 @@ export const THEME = {
     "placeholder": "#808D86",
     "disabled": "#5E6B64",
     "success-line": "#4ECB8E33",
-    "warning-foreground": "#E89E4D"
+    "warning-foreground": "#E89E4D",
+    "overlay": "#082A1F94",
+    "sidebar-muted-foreground": "#DDEFE599",
+    "status-positive": "#4ECB8E",
+    "status-attention": "#D98A2B",
+    "info-soft": "#FFFFFF14",
+    "info-line": "#DDEFE533"
   },
 } as const;
 
