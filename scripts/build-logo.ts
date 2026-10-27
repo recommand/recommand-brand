@@ -114,7 +114,7 @@ const APP_ICONS = {
   docs: { tile: PALETTE["evergreen-100"], mark: THEME.light.primary },
 } as const;
 type AppIcon = keyof typeof APP_ICONS;
-const APP_ICON_SIZES = [16, 32, 180, 512] as const;
+const APP_ICON_SIZES = [16, 32, 180, 192, 512] as const;
 const APP_ICON_RADIUS = 0.22;
 
 /** Mark height as a share of the tile. The mark grows optically at small sizes. */

@@ -1,5 +1,5 @@
 // Tokens
-export { PALETTE, THEME, TOKENS, TYPE } from "./tokens.generated";
+export { ON_DEEP, PALETTE, THEME, TOKENS, TYPE } from "./tokens.generated";
 
 // Fonts
 export {

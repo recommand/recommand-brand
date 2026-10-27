@@ -389,6 +389,36 @@ typography:
     fontWeight: 600
     lineHeight: 84px
     letterSpacing: -0.045em
+  deck-eyebrow:
+    fontFamily: "Schibsted Grotesk"
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 24px
+    letterSpacing: 0.08em
+  deck-h1:
+    fontFamily: "Schibsted Grotesk"
+    fontSize: 64px
+    fontWeight: 600
+    lineHeight: 68px
+    letterSpacing: -0.035em
+  deck-body:
+    fontFamily: "Schibsted Grotesk"
+    fontSize: 28px
+    fontWeight: 400
+    lineHeight: 40px
+    letterSpacing: 0em
+  social-eyebrow:
+    fontFamily: "Schibsted Grotesk"
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 20px
+    letterSpacing: 0.08em
+  social-body:
+    fontFamily: "Schibsted Grotesk"
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 32px
+    letterSpacing: 0em
 rounded:
   none: 0px
   sm: 4px
@@ -417,6 +447,7 @@ spacing:
   card: 20px
   card-gap: 16px
   table-row: 48px
+  table-row-compact: 40px
   section: 96px
   section-lg: 128px
   control: 36px
@@ -426,6 +457,7 @@ spacing:
   topbar-web: 64px
   sidebar: 248px
   drawer: 400px
+  drawer-head: 56px
   tabs: 40px
 components:
   button-primary:
@@ -434,7 +466,7 @@ components:
     typography: "{typography.app-button}"
     rounded: "{rounded.md}"
     height: "{spacing.control}"
-    padding: "16px"
+    padding: "0px 16px"
   button-secondary:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -442,7 +474,7 @@ components:
     typography: "{typography.app-button}"
     rounded: "{rounded.md}"
     height: "{spacing.control}"
-    padding: "16px"
+    padding: "0px 16px"
   button-destructive:
     backgroundColor: "{colors.background}"
     textColor: "{colors.destructive}"
@@ -450,14 +482,14 @@ components:
     typography: "{typography.app-button}"
     rounded: "{rounded.md}"
     height: "{spacing.control}"
-    padding: "16px"
+    padding: "0px 16px"
   button-small-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
     typography: "{typography.app-button-sm}"
     rounded: "{rounded.md}"
     height: "{spacing.control-sm}"
-    padding: "12px"
+    padding: "0px 12px"
   button-small-secondary:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -465,14 +497,22 @@ components:
     typography: "{typography.app-button-sm}"
     rounded: "{rounded.md}"
     height: "{spacing.control-sm}"
-    padding: "12px"
+    padding: "0px 12px"
+  button-small-destructive:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.destructive}"
+    borderColor: "{colors.destructive-soft}"
+    typography: "{typography.app-button-sm}"
+    rounded: "{rounded.md}"
+    height: "{spacing.control-sm}"
+    padding: "0px 12px"
   button-web:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
     typography: "{typography.web-button}"
     rounded: "{rounded.md}"
     height: "{spacing.control-web}"
-    padding: "16px"
+    padding: "0px 16px"
   button-web-secondary:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -480,14 +520,14 @@ components:
     typography: "{typography.web-button}"
     rounded: "{rounded.md}"
     height: "{spacing.control-web}"
-    padding: "16px"
+    padding: "0px 16px"
   button-web-lg:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.primary-foreground}"
     typography: "{typography.web-button-lg}"
     rounded: "{rounded.md}"
     height: "{spacing.control-web-lg}"
-    padding: "24px"
+    padding: "0px 24px"
   button-web-lg-secondary:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -495,7 +535,7 @@ components:
     typography: "{typography.web-button-lg}"
     rounded: "{rounded.md}"
     height: "{spacing.control-web-lg}"
-    padding: "24px"
+    padding: "0px 24px"
   input:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -503,7 +543,7 @@ components:
     typography: "{typography.app-body}"
     rounded: "{rounded.md}"
     height: "{spacing.control}"
-    padding: "12px"
+    padding: "0px 12px"
   input-invalid:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -511,7 +551,7 @@ components:
     typography: "{typography.app-body}"
     rounded: "{rounded.md}"
     height: "{spacing.control}"
-    padding: "12px"
+    padding: "0px 12px"
   input-large:
     backgroundColor: "{colors.background}"
     textColor: "{colors.foreground}"
@@ -519,7 +559,7 @@ components:
     typography: "{typography.app-body}"
     rounded: "{rounded.md}"
     height: "{spacing.control-lg}"
-    padding: "12px"
+    padding: "0px 12px"
   card:
     backgroundColor: "{colors.card}"
     textColor: "{colors.foreground}"
@@ -537,6 +577,12 @@ components:
     textColor: "{colors.foreground}"
     rounded: "{rounded.lg}"
     padding: "4px"
+  tooltip:
+    backgroundColor: "{colors.foreground}"
+    textColor: "{colors.background}"
+    typography: "{typography.app-caption}"
+    rounded: "{rounded.md}"
+    padding: "4px 8px"
   menu-item:
     textColor: "{colors.foreground}"
     typography: "{typography.app-body}"
@@ -559,13 +605,32 @@ components:
     textColor: "{colors.foreground}"
     width: "{spacing.drawer}"
     padding: "20px 24px"
+  drawer-head:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.app-panel-title}"
+    borderColor: "{colors.border}"
+    height: "{spacing.drawer-head}"
+    padding: "0px 24px"
   badge:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.foreground}"
     typography: "{typography.app-badge}"
     rounded: "{rounded.sm}"
     padding: "2px 8px"
+  badge-outline:
+    textColor: "{colors.muted-foreground}"
+    borderColor: "{colors.border}"
+    typography: "{typography.app-table-head}"
+    rounded: "{rounded.sm}"
+    padding: "2px 4px"
   badge-counter:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.app-micro}"
+    rounded: "{rounded.sm}"
+    padding: "2px 6px"
+  badge-counter-action:
     backgroundColor: "{colors.warning}"
     textColor: "{colors.foreground}"
     typography: "{typography.app-micro}"
@@ -582,7 +647,15 @@ components:
     textColor: "{colors.evergreen-950}"
     typography: "{typography.mono-pill}"
     rounded: "{rounded.sm}"
-    padding: "2px 6px"
+    height: "18px"
+    padding: "1px 6px"
+  method-pill-dark:
+    backgroundColor: "#DDEFE524"
+    textColor: "{colors.evergreen-100}"
+    typography: "{typography.mono-pill}"
+    rounded: "{rounded.sm}"
+    height: "18px"
+    padding: "1px 6px"
   table-head:
     backgroundColor: "{colors.background}"
     textColor: "{colors.muted-foreground}"
@@ -756,7 +829,10 @@ On deep and evergreen: white or frost for headings, `sidebar-text` (frost 80%)
 for body, `sidebar-label` (frost 60%) for labels and eyebrows,
 `sidebar-disabled` (frost 40%) for disabled items. On ink: `body-dark` for
 secondary text and `muted-foreground-dark` for meta. Deep and ink parts of
-light pages (site bands, footer, code cards) use these values.
+light pages (site bands, footer, code cards) use these values. Every role
+with a dark value is also available as a fixed utility that does not switch
+with the mode (`text-body-dark`, `border-line-strong-dark`,
+`text-muted-foreground-dark`), for exactly these places.
 
 Charts use `chart-1` to `chart-5` in that order; with two series use 1 and 3,
 and failures are always 5 (amber). Label colours (`label-green`, `label-teal`,
@@ -793,6 +869,11 @@ a role with its own size, line height, weight and tracking. In Tailwind,
 | `app-table-head` | 11 / 16, 600, uppercase | | |
 | `app-micro` | 11 / 16 | | |
 
+Slides (1920 wide) use `deck-display` 96 / 100, `deck-h1` 64 / 68,
+`deck-eyebrow` 18 / 24 and `deck-body` 28 / 40. Social images (1200 wide)
+use `social-display` 80 / 84, `social-eyebrow` 15 / 20 and `social-body`
+22 / 32. Headings and eyebrows are 600, body text 400.
+
 Mono roles: `mono-code` 13 / 20 for code blocks, `mono-data` 12 / 16 and
 `mono-data-sm` 11 / 16 for IDs in text, tables and payload snippets,
 `mono-pill` 11 / 16, 600, uppercase for HTTP method pills.
@@ -824,10 +905,12 @@ CSS variables (`--spacing-16` is 16px) are for custom CSS only; in Tailwind,
 | `control-web-lg` | 56 | Web: the hero and call-to-action button, the hero search field |
 | `topbar` / `topbar-web` | 60 / 64 | Product top bar / every web header |
 | `table-head` / `table-row` | 36 / 48 | Tables |
+| `table-row-compact` | 40 | Short lists on a dashboard |
 | `tabs` | 40 | Tab row |
 | `card` / `card-gap` | 20 / 16 | Card padding / space between cards |
 | `gutter` | 24 | Page gutter and work-area padding |
 | `sidebar` / `drawer` | 248 / 400 | Product sidebar / drawer width |
+| `drawer-head` | 56 | Drawer head |
 | `section` / `section-lg` | 96 / 128 | Coloured bands, the call to action and the top of a hero / white content sections |
 
 - Cards have 20px padding (KPI cards 16 / 20) and sit 16 apart; two main
@@ -836,9 +919,12 @@ CSS variables (`--spacing-16` is 16px) are for custom CSS only; in Tailwind,
   padding and 2 between them; groups sit 16 apart.
 - The work area is a white panel inset 8px from the top, right and bottom
   edges on the sidebar colour, with a 12px radius. On a light sidebar it gets
-  a 1px `border` ring.
+  a 1px `border` ring. Console sets it in a deep frame; Platform on a neutral
+  50 canvas, with white cards inside. In dark mode the panel is the page
+  ground (`#131716`).
+- Docs present each product on a frost plate.
 - Drawers are 400 wide on the page ground, with a line on their open side,
-  20 padding at the top and bottom and 24 at the sides.
+  a 56 head, 20 padding at the top and bottom and 24 at the sides.
 - Site sections: white content sections have 128 above and below, coloured
   bands and the call to action 96. A hero has 96 above and 64 below. Two
   sections on the same ground share their spacing instead of adding it up.
@@ -923,10 +1009,13 @@ one pair per screen. Every button label, product or web, is 600.
 
 **Fields.** An invalid field gets an amber border (`warning`) and its message
 in `warning-text`; red stays for destructive actions. Placeholders use
-`placeholder`.
+`placeholder`. Checkboxes are 16 with a 4px radius; a switch is fully round,
+`primary` when on and `input` (neutral 300) when off.
 
-**Focus.** Every focusable element shows a 2px `ring` when focused, for
-keyboard and pointer alike. Focus is never a border colour change.
+**Focus.** Every focusable element shows a solid 2px `ring` when focused,
+for keyboard and pointer alike, 2px away from the element. Focus is never a
+border colour change. The base layer in `theme.css` draws this outline for
+anything that does not draw its own ring.
 
 **Selection.** The active state is one step up in its own surface, never a
 coloured bar on the left: `active` (an evergreen 50 tint) on white, a white
@@ -939,8 +1028,10 @@ padding holds 32 segments at 6px radius; the active segment is white with a
 line (`active` in dark mode).
 
 **Menus.** Popovers and menus have 4 padding, so their 8px items fit the 12px
-container. Items highlight with `accent`. Command menu rows run edge to edge
-without radius.
+container. Items highlight with `accent`. The command menu is 680 wide, with
+group labels in `app-table-head` and rows that run edge to edge without
+radius. Tooltips are inverted (`foreground` with `background` text),
+`app-caption`, 8px radius, 4 / 8 padding.
 
 **Callouts.** A warning callout is `warning-soft` with a `warning-line`
 border: its title in `warning-text` (`app-body` at 600), its body in `body`.
@@ -948,10 +1039,13 @@ An info callout is `active` with an evergreen 100 border, title in ink. No
 coloured bar on the left.
 
 **Badges, counters and labels.** Badges are `secondary` (`#ECF1EE`) with
-`app-badge`. Counters are neutral (frost at 20% with white text in the
-sidebar); a counter turns amber with ink text only when what it counts needs
-action. Labels people choose show their colour as a square swatch, never a
-dot.
+`app-badge`. A type tag (webhook, email) is an outline badge: a 1px line,
+`app-table-head`, 2 / 4 padding. Counters are neutral: `secondary` with
+`app-micro` (`badge-counter`), frost at 20% with white text in the sidebar; a
+counter turns amber with ink text (`badge-counter-action`) only when what it
+counts needs action. Labels people choose show their colour as a square
+swatch, never a dot. In dark mode, avatar and icon tiles and the GET method
+pill use frost at 14% (`#DDEFE524`).
 
 **Status pixels.** A status is a square, never rounded. The shape says how far
 something is; the colour says whether it is in order.
@@ -964,7 +1058,9 @@ something is; the colour says whether it is in order.
 | Dashed outline | Unknown or not applicable | | `muted-foreground` | Only for the dashed outline |
 
 - Outlines and dashes are 1.5px; the half-filled pixel fills its left half.
-  The unknown pixel is never in a status colour.
+  The unknown pixel is never in a status colour. In CSS the half pixel is a
+  1.5px border in the status colour with
+  `background: linear-gradient(90deg, var(--status-normal) 50%, transparent 50%)`.
 - Mint is for one question: is this what the customer ultimately wants to
   achieve? Yes: mint. An intermediate step, or something that simply works:
   evergreen. The goal differs per product. In Console a delivered or accepted
@@ -975,6 +1071,10 @@ something is; the colour says whether it is in order.
   Point credential uses an evergreen pixel.
 - Sizes: 9 in lists, tables and fields; 6 for the environment marker; 12 in
   timelines, steppers and checklists; 16 beside a status heading.
+- The environment marker is filled mint for Production and outlined mint for
+  Playground.
+- Direction (sent or received) is shown by an arrow next to the number, never
+  by the pixel.
 - The label next to the pixel uses `app-badge` (in email, `web-caption` at
   500) in the text colour; only amber statuses colour their label
   (`warning-text`).
@@ -984,8 +1084,9 @@ something is; the colour says whether it is in order.
 
 **Links** are underlined, in running text and as standalone links: 1px,
 positioned from the font (`text-underline-position: from-font`). Destructive
-links are red and underlined. Navigation items, tabs and buttons are not
-links and never take the link underline.
+links are red and underlined. A trailing arrow after a link is not
+underlined. Navigation items, tabs and buttons are not links and never take
+the link underline.
 
 **Lists and tables.** One register for every product. The head is 36 high on
 the row's own ground with a line below it, in `app-table-head` and
@@ -1013,7 +1114,8 @@ never used as page tabs.
 
 **Code.** Code people run or copy (code blocks, terminals, API panels, API
 keys) is ink with `mono-code` in frost, in light and dark mode: 12px radius,
-20 padding and a 1px line on its ground. A payload or response read in context
+20 padding and a 1px line on its ground (`sidebar-line` on deep, `line-dark`
+elsewhere). A payload or response read in context
 (in a drawer, next to an event) may be a light snippet: `muted`,
 `mono-data-sm` in `body`, 8px radius.
 
@@ -1023,25 +1125,66 @@ square too.
 ### Documentation
 
 Docs use the editorial register with a content inset of 64. Containers are
-12px with an 8px code bar inside. HTTP method pills are 40 × 18,
-`rounded-sm`, `mono-pill`. HTTP status codes in responses: 2xx in the normal
+12px with an 8px code bar inside. HTTP method pills are 18 high and at least
+40 wide, `rounded-sm`, `mono-pill`; frost with deep text in light mode, frost
+at 14% with frost text in dark mode. HTTP status codes in responses: 2xx in the normal
 text colour, 4xx and 5xx in `warning-text`. Required parameters are marked
 "required" in `warning-text`; optional ones in `muted-foreground`.
 
 ### Platform theming
 
 Customers may theme the Platform sidebar, and nothing else: neutral 50 (the
-default in light mode), deep, evergreen or ink. In dark mode the default
-sidebar is `#1B201E`. On deep and evergreen the sidebar uses the frost text
-roles; on ink and neutral it uses the neutral ones. Buttons, status, links and
-charts never change with the theme.
+default in light mode), deep, evergreen or ink. Set `data-sidebar-theme` to
+`neutral`, `deep`, `evergreen` or `ink` on any ancestor; without it the
+sidebar is deep, as in Console. In dark mode the neutral theme becomes
+`#1B201E`; the other themes keep their colour. On deep and evergreen the
+sidebar uses the frost text roles; on ink and neutral it uses the neutral
+ladder (`#CAD4CE` text, `#808D86` labels). The logo follows the same split:
+the `white` colourway on every dark sidebar, with the product label in
+`sidebar-label` on ink and graphite (`labelColor`), and the `evergreen`
+colourway on neutral 50. Buttons, status, links and charts never change with
+the theme.
+
+### Using shadcn/ui
+
+`theme.css` sets every colour, radius, shadow and font that shadcn/ui reads
+from variables. Stock components in the Base UI nova style also carry classes
+of their own that no theme variable reaches. Change these when you add a
+component; patched components will ship with a shared UI kit, and until then
+this list is the reference.
+
+| Component | Stock | Change to |
+| --- | --- | --- |
+| Button | `h-8`, `font-medium` | `h-9` (`h-8` for the small size), `font-semibold` |
+| Button `secondary` | grey fill | use the `outline` variant with `border-input`: our secondary button |
+| Button `destructive` | red tint fill | `bg-background text-destructive border border-destructive-soft`; a filled red button only in a confirmation dialog |
+| Button `link` | underline on hover | always underlined: `underline decoration-1` with `text-underline-position: from-font` |
+| Input, select, native select | `h-8 px-2.5`, `dark:bg-input/30` | `h-9 px-3`, `dark:bg-transparent` |
+| Invalid field | `aria-invalid:border-destructive` and a red ring | `aria-invalid:border-warning`, message in `text-warning-text` |
+| Focus | `focus-visible:border-ring ring-3 ring-ring/50` | `focus-visible:ring-2 ring-ring ring-offset-2`, no border change |
+| Dropdown, select and context menu content, popover | `rounded-lg` | `rounded-xl` |
+| Alert | `rounded-lg`, small padding, description in `muted-foreground` | `rounded-xl p-4`, description in `text-body`; add a warning variant (`bg-warning-soft border-warning-line`, title `text-warning-text`) and an info variant (`bg-active border-evergreen-100`); never the destructive variant for a status |
+| Badge | `rounded-4xl` | `rounded-sm`; add the counter, action counter and outline variants |
+| Table head | `h-10`, sentence case, `font-medium` | `h-9 text-app-table-head uppercase text-muted-foreground` |
+| Table row | `p-2` cells | `h-12` rows; selected row `bg-active` |
+| Tabs (default list) | `h-8 p-[3px]`, trigger `rounded-lg` with a shadow | track `h-9 p-0.5`, trigger `h-8 rounded-[6px]`, no shadow |
+| Tabs (line) | `foreground` underline | `primary` underline, 2px |
+| Command item | `bg-muted rounded-sm` when selected | `bg-accent rounded-md` (rows in the command menu itself run edge to edge) |
+| Sidebar | items `h-8`, badge `rounded-md`, group label `text-sidebar-foreground/70` | items `h-9`, badge `rounded-sm`, group label `text-sidebar-label` |
+| Progress, slider track | `rounded-full bg-muted` | `rounded-none bg-input` |
+| Skeleton | `rounded-md bg-muted` | `rounded-none bg-border` |
+| Toast (Sonner) | radius from `--radius` (8), its own shadow | radius 12, `shadow-lg` |
+| Dialog, alert dialog | no shadow, `bg-black/10` overlay with blur | `shadow-2xl`, overlay `bg-scrim`, no blur |
+| Sheet | `bg-popover`, `bg-black/10` overlay | `bg-background`, a line on its open side, no floating shadow, overlay `bg-scrim` |
+| Card | 16 padding, title `font-medium` | `p-5` (20), title `font-semibold` |
+| Chart legend swatch | `rounded-[2px]` | `rounded-none` |
 
 ## Do's and Don'ts
 
 - Do use roles (`bg-primary`, `text-muted-foreground`) rather than ladder
   steps or hex values.
-- Do keep mint and amber for status; use evergreen for everything else that
-  needs emphasis.
+- Do keep mint and amber for status in the interface; use evergreen for
+  everything else that needs emphasis.
 - Do underline links.
 - Do use Geist Mono only for values a machine produced or reads.
 - Don't use red for a failed status or an invalid field; both are amber.
@@ -1091,8 +1234,8 @@ A product's favicon takes the colour of that product's sidebar, so the tab
 matches the screen behind it. The site, email and the status page use the
 bare mark as their favicon (`logo/icons/favicon.svg`): evergreen on light
 browser chrome, white on dark. Browsers that ignore the colour scheme in an
-SVG favicon show the evergreen version. Tiles ship at 16, 32, 180 and 512 as
-`logo/icons/<tile>-<size>.svg`.
+SVG favicon show the evergreen version. Tiles ship at 16, 32, 180, 192 and
+512 as `logo/icons/<tile>-<size>.svg`.
 
 ## Iconography
 
@@ -1112,12 +1255,12 @@ changes between images. Four moods, each with its own place:
 | Day | evergreen 900 ground, mint dots | The primary mood: heroes, calls to action, Console visuals |
 | Morning | frost ground, evergreen 900 dots | Platform visuals |
 | Quiet | white ground, frost dots | Docs in light mode |
-| Evening | ink ground, evergreen 900 dots | Docs in dark mode |
+| Evening | deep ground, evergreen 800 dots | Docs in dark mode; carriers that do not come from a product, such as company email and invoices |
 
-A low variant (deep ground, evergreen 800 dots) is for carriers that do not
-come from a product, such as company email and invoices. A contour-line variant on frost, labelled with real scheme codes,
-is for country pages. Mint may colour a field; it never decorates the
-interface.
+Two variants serve specific pages: contour lines on frost, labelled with real
+scheme codes, for country pages; and the undercurrent, threads of dots on
+deep, for the about, partner and network pages, where in motion the threads
+grow slowly. Mint may colour a field; it never decorates the interface.
 
 - **A field is a plate, never a section ground.** Running text and data never
   sit on a field. A page title and lede may sit on a field that fades into the
@@ -1147,14 +1290,27 @@ ground, 40 padding. Running text is `body`; names and titles are ink; the
 footer is `muted-foreground`.
 
 The header of an email is a field that says which product is writing: Day
-for Console, Morning for Platform, and the low variant for mail that does
-not come from a product, such as invoices. The field follows the product, not
+for Console, Morning for Platform, and Evening for mail that does not come
+from a product, such as invoices. The field follows the product, not
 the outcome; whether something succeeded is told by the status pixel and its
 label inside the card, never in the image. The white logo sits on a small
 deep plate on the field. Under the field image lies a solid colour in the
 product's colour (evergreen 900 for Console, frost for Platform), so the header
 still reads when images are blocked; Outlook on Windows needs the field drawn
 as a VML background. Where that cannot be maintained, the fallback is the
-evergreen logo above the card with a field band inside it. Email clients do not blend transparency, so
-flatten translucent roles onto their ground. Print specifications are not
-part of this version.
+evergreen logo above the card with a field band inside it.
+
+Email clients do not blend transparency, so translucent roles are flattened
+onto their ground. On deep (`#082A1F`), `ON_DEEP` in the TypeScript exports
+gives the opaque values:
+
+| Role | On deep |
+| --- | --- |
+| `sidebar-text` (frost 80%) | `#B2C8BD` |
+| `sidebar-label` (frost 60%) | `#88A096` |
+| `sidebar-disabled` (frost 40%) | `#5D796E` |
+| `sidebar-line-strong` (frost 20%) | `#335147` |
+| `sidebar-line` (frost 10%) | `#1E3E33` |
+| `sidebar-active` (white 8%) | `#1B3B31` |
+
+Print specifications are not part of this version.

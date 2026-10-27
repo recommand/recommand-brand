@@ -272,6 +272,93 @@
   --shadow-2xl: 0 2px 6px var(--shadow-modal-near), 0 24px 64px var(--shadow-modal-far);
 }
 
+[data-sidebar-theme="deep"] {
+  --sidebar: #082A1F;
+  --sidebar-foreground: #DDEFE5CC;
+  --sidebar-primary: #DDEFE5;
+  --sidebar-primary-foreground: #082A1F;
+  --sidebar-accent: #FFFFFF14;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #DDEFE51A;
+  --sidebar-ring: #DDEFE5;
+  --sidebar-text: #DDEFE5CC;
+  --sidebar-label: #DDEFE599;
+  --sidebar-disabled: #DDEFE566;
+  --sidebar-active: #FFFFFF14;
+  --sidebar-line: #DDEFE51A;
+  --sidebar-line-strong: #DDEFE533;
+}
+
+[data-sidebar-theme="evergreen"] {
+  --sidebar: #0E3B2C;
+  --sidebar-foreground: #DDEFE5CC;
+  --sidebar-primary: #DDEFE5;
+  --sidebar-primary-foreground: #0E3B2C;
+  --sidebar-accent: #FFFFFF14;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #DDEFE51A;
+  --sidebar-ring: #DDEFE5;
+  --sidebar-text: #DDEFE5CC;
+  --sidebar-label: #DDEFE599;
+  --sidebar-disabled: #DDEFE566;
+  --sidebar-active: #FFFFFF14;
+  --sidebar-line: #DDEFE51A;
+  --sidebar-line-strong: #DDEFE533;
+}
+
+[data-sidebar-theme="ink"] {
+  --sidebar: #0B0E0C;
+  --sidebar-foreground: #CAD4CE;
+  --sidebar-primary: #ECF1EE;
+  --sidebar-primary-foreground: #0B0E0C;
+  --sidebar-accent: #FFFFFF14;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #DDEFE51A;
+  --sidebar-ring: #DDEFE5;
+  --sidebar-text: #CAD4CE;
+  --sidebar-label: #808D86;
+  --sidebar-disabled: #5E6B64;
+  --sidebar-active: #FFFFFF14;
+  --sidebar-line: #DDEFE51A;
+  --sidebar-line-strong: #DDEFE533;
+}
+
+[data-sidebar-theme="neutral"] {
+  --sidebar: #F6F8F7;
+  --sidebar-foreground: #404944;
+  --sidebar-primary: #0E3B2C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #FFFFFF;
+  --sidebar-accent-foreground: #0B0E0C;
+  --sidebar-border: #E2E9E5;
+  --sidebar-ring: #468F71;
+  --sidebar-text: #404944;
+  --sidebar-label: #5E6B64;
+  --sidebar-disabled: #A4B0AA;
+  --sidebar-active: #FFFFFF;
+  --sidebar-line: #E2E9E5;
+  --sidebar-line-strong: #CAD4CE;
+}
+
+.dark [data-sidebar-theme="neutral"],
+[data-theme="dark"] [data-sidebar-theme="neutral"],
+[data-sidebar-theme="neutral"]:where(.dark, [data-theme="dark"]) {
+  --sidebar: #1B201E;
+  --sidebar-foreground: #CAD4CE;
+  --sidebar-primary: #ECF1EE;
+  --sidebar-primary-foreground: #0B0E0C;
+  --sidebar-accent: #FFFFFF14;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #DDEFE51A;
+  --sidebar-ring: #DDEFE5;
+  --sidebar-text: #CAD4CE;
+  --sidebar-label: #808D86;
+  --sidebar-disabled: #5E6B64;
+  --sidebar-active: #FFFFFF14;
+  --sidebar-line: #DDEFE51A;
+  --sidebar-line-strong: #DDEFE533;
+}
+
 @theme {
   --color-white: #FFFFFF;
   --color-neutral-50: #F6F8F7;
@@ -325,6 +412,50 @@
   --color-graphite-875: #131716;
   --color-graphite-860: #171C1A;
   --color-graphite-850: #1B201E;
+
+  /* Dark values that do not switch with the mode, for dark bands on light pages. */
+  --color-background-dark: #131716;
+  --color-foreground-dark: #ECF1EE;
+  --color-card-dark: #131716;
+  --color-card-foreground-dark: #ECF1EE;
+  --color-popover-dark: #1B201E;
+  --color-popover-foreground-dark: #ECF1EE;
+  --color-primary-dark: #DDEFE5;
+  --color-primary-foreground-dark: #082A1F;
+  --color-secondary-dark: #242A27;
+  --color-secondary-foreground-dark: #ECF1EE;
+  --color-muted-dark: #171C1A;
+  --color-muted-foreground-dark: #808D86;
+  --color-accent-dark: #FFFFFF0A;
+  --color-accent-foreground-dark: #ECF1EE;
+  --color-destructive-dark: #EF938E;
+  --color-border-dark: #DDEFE51A;
+  --color-input-dark: #DDEFE533;
+  --color-ring-dark: #A2CEB8;
+  --color-chart-1-dark: #DDEFE5;
+  --color-chart-2-dark: #A2CEB8;
+  --color-chart-3-dark: #468F71;
+  --color-chart-4-dark: #808D86;
+  --color-chart-5-dark: #E89E4D;
+  --color-surface-dark: #171C1A;
+  --color-hover-dark: #FFFFFF0A;
+  --color-active-dark: #FFFFFF14;
+  --color-line-dark: #DDEFE51A;
+  --color-line-strong-dark: #DDEFE533;
+  --color-ink-dark: #ECF1EE;
+  --color-body-dark: #CAD4CE;
+  --color-link-dark: #DDEFE5;
+  --color-status-normal-dark: #DDEFE5;
+  --color-success-dark: #83D8AA;
+  --color-success-soft-dark: #052B19;
+  --color-warning-text-dark: #E89E4D;
+  --color-warning-soft-dark: #331E05;
+  --color-warning-line-dark: #D98A2B33;
+  --color-destructive-soft-dark: #EF938E29;
+  --color-placeholder-dark: #808D86;
+  --color-disabled-dark: #5E6B64;
+  --color-success-line-dark: #4ECB8E33;
+  --color-warning-foreground-dark: #E89E4D;
 
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -455,6 +586,24 @@
   --text-social-display--line-height: 84px;
   --text-social-display--font-weight: 600;
   --text-social-display--letter-spacing: -0.045em;
+  --text-deck-eyebrow: 18px;
+  --text-deck-eyebrow--line-height: 24px;
+  --text-deck-eyebrow--font-weight: 600;
+  --text-deck-eyebrow--letter-spacing: 0.08em;
+  --text-deck-h1: 64px;
+  --text-deck-h1--line-height: 68px;
+  --text-deck-h1--font-weight: 600;
+  --text-deck-h1--letter-spacing: -0.035em;
+  --text-deck-body: 28px;
+  --text-deck-body--line-height: 40px;
+  --text-deck-body--font-weight: 400;
+  --text-social-eyebrow: 15px;
+  --text-social-eyebrow--line-height: 20px;
+  --text-social-eyebrow--font-weight: 600;
+  --text-social-eyebrow--letter-spacing: 0.08em;
+  --text-social-body: 22px;
+  --text-social-body--line-height: 32px;
+  --text-social-body--font-weight: 400;
 
   --tracking-display: -0.045em;
   --tracking-tight: -0.035em;
@@ -473,6 +622,7 @@
   --spacing-card: 20px;
   --spacing-card-gap: 16px;
   --spacing-table-row: 48px;
+  --spacing-table-row-compact: 40px;
   --spacing-section: 96px;
   --spacing-section-lg: 128px;
   --spacing-control: 36px;
@@ -482,6 +632,7 @@
   --spacing-topbar-web: 64px;
   --spacing-sidebar: 248px;
   --spacing-drawer: 400px;
+  --spacing-drawer-head: 56px;
   --spacing-tabs: 40px;
 
   --radius-data: 0px;
@@ -502,7 +653,12 @@
   ::before,
   ::after {
     border-color: var(--border);
-    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-color: var(--ring);
+  }
+  /* Focus is a solid 2px ring, never a border colour change. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   body {
     background-color: var(--background);

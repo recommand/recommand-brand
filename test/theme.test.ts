@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { compile } from "@tailwindcss/node";
-import { THEME } from "../src/tokens.generated";
+import { ON_DEEP, THEME } from "../src/tokens.generated";
 
 const root = join(import.meta.dir, "..");
 
@@ -51,6 +51,13 @@ describe("colour roles", () => {
   }
 });
 
+describe("flattened colours", () => {
+  test("translucent sidebar roles are opaque on deep", () => {
+    for (const value of Object.values(ON_DEEP)) expect(value).toMatch(/^#[0-9A-F]{6}$/);
+    expect(ON_DEEP["sidebar-label"]).toBe("#88A096");
+  });
+});
+
 describe("theme.css", () => {
   test("compiles with Tailwind and produces the expected utilities", async () => {
     const input = `@import "tailwindcss" source(none);\n@import "../css/theme.css";`;
@@ -86,6 +93,29 @@ describe("theme.css", () => {
     expect(css).toContain(".text-warning-foreground");
     expect(css).toMatch(/--text-app-micro--font-weight:\s*400/);
     expect(css).toContain(".dark\\:bg-background");
+  });
+
+  test("exposes fixed dark utilities for dark bands on light pages", async () => {
+    const input = `@import "tailwindcss" source(none);\n@import "../css/theme.css";`;
+    const compiler = await compile(input, { base: join(root, "test"), onDependency: () => {} });
+    const css = compiler.build(["text-body-dark", "border-line-strong-dark", "text-muted-foreground-dark"]);
+    expect(css).toContain(".text-body-dark");
+    expect(css).toContain(".border-line-strong-dark");
+    expect(css).toMatch(/--color-body-dark:\s*#CAD4CE/);
+  });
+
+  test("defines every sidebar theme and the graphite dark default for neutral", () => {
+    const theme = readFileSync(join(root, "css/theme.css"), "utf8");
+    for (const name of ["deep", "evergreen", "ink", "neutral"]) {
+      expect(theme).toContain(`[data-sidebar-theme="${name}"] {`);
+    }
+    expect(theme).toMatch(/\.dark \[data-sidebar-theme="neutral"\][\s\S]*?--sidebar: #1B201E;/);
+  });
+
+  test("draws focus as a solid 2px ring", () => {
+    const theme = readFileSync(join(root, "css/theme.css"), "utf8");
+    expect(theme).toContain("outline: 2px solid var(--ring);");
+    expect(theme).not.toContain("color-mix(in oklab, var(--ring)");
   });
 
   test("has no numeric spacing steps in the Tailwind theme", () => {
