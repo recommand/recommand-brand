@@ -52,7 +52,8 @@ customers theme the sidebar set `data-sidebar-theme` to `neutral`, `deep`,
 
 The theme also sets the generic names a brand-neutral UI kit can read
 (`overlay`, `status-positive`, `status-attention`, `info-soft`, `info-line`,
-`sidebar-muted-foreground`, `font-button`, `text-micro`, `text-table-head`),
+`sidebar-muted-foreground`, `font-button`, `font-title`, `text-button-sm`,
+`text-micro`, `text-table-head`),
 as aliases of the roles above.
 
 `theme.css` also contains the base layer shadcn/ui expects: borders in the

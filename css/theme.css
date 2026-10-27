@@ -640,6 +640,10 @@
 
   /* Generic names a brand-neutral UI kit reads (its theme contract). */
   --font-weight-button: 600;
+  --font-weight-title: 600;
+  --text-button-sm: 13px;
+  --text-button-sm--line-height: 16px;
+  --text-button-sm--font-weight: 600;
   --text-micro: 11px;
   --text-micro--line-height: 16px;
   --text-micro--font-weight: 400;
