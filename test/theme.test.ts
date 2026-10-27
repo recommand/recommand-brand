@@ -63,6 +63,7 @@ describe("generic theme contract", () => {
   test.each([
     "--color-overlay",
     "--color-sidebar-muted-foreground",
+    "--color-sidebar-border-strong",
     "--color-status-normal",
     "--color-status-positive",
     "--color-status-attention",
@@ -75,10 +76,16 @@ describe("generic theme contract", () => {
     "--spacing-card",
     "--text-micro",
     "--text-table-head",
+    "--text-page-title",
+    "--text-kpi",
     "--table-head-transform",
     "--spacing-control",
     "--spacing-table-head",
     "--spacing-topbar",
+    "--spacing-gutter",
+    "--spacing-card-gap",
+    "--spacing-drawer-head",
+    "--spacing-table-row-compact",
   ])("sets %s", (name) => {
     expect(css).toContain(`${name}:`);
   });

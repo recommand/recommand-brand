@@ -156,6 +156,7 @@ const ALIASES: Record<string, string> = {
   // Generic names a brand-neutral UI kit reads (its theme contract).
   overlay: "scrim",
   "sidebar-muted-foreground": "sidebar-label",
+  "sidebar-border-strong": "sidebar-line-strong",
   "status-positive": "signal",
   "status-attention": "warning",
   "info-soft": "active",
@@ -465,7 +466,12 @@ ${lines(Object.entries(SHADOWS))}
 ${SIDEBAR_THEMES.map(
   ([selector, vars]) =>
     `${selector} {\n${lines(
-      [...Object.entries(vars), ["sidebar-muted-foreground", vars["sidebar-label"]] as [string, string]].map(([name, token]) => [
+      [
+        ...Object.entries(vars),
+        // The contract names of two sidebar roles, so a UI kit follows the theme too.
+        ["sidebar-muted-foreground", vars["sidebar-label"]] as [string, string],
+        ["sidebar-border-strong", vars["sidebar-line-strong"]] as [string, string],
+      ].map(([name, token]) => [
         `--${name}`,
         resolve(token),
       ]),
@@ -500,6 +506,8 @@ ${lines(byType("letterSpacing").map((t) => [t.name, resolve(t.name)]))}
 ${contractType("button-sm", "app-button-sm")}
 ${contractType("micro", "app-micro")}
 ${contractType("table-head", "app-table-head")}
+${contractType("page-title", "app-page-title")}
+${contractType("kpi", "app-kpi")}
 
 ${lines(namedSpacing.map((t) => [t.name, resolve(t.name)]))}
 
