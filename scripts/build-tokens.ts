@@ -79,7 +79,9 @@ const SHADCN: Record<string, [string, string]> = {
   "secondary-foreground": pair("ink"),
   muted: pair("surface"),
   "muted-foreground": pair("muted-foreground"),
-  accent: pair("hover"),
+  // The menu highlight marks the keyboard selection, so in dark mode it takes the
+  // active step (white 8%); the translucent hover step is too faint on a popover.
+  accent: pair("hover", "active-dark"),
   "accent-foreground": pair("ink"),
   destructive: pair("destructive"),
   border: pair("line"),

@@ -90,7 +90,7 @@ colors:
   secondary-foreground-dark: "#ECF1EE"
   muted-dark: "#171C1A"
   muted-foreground-dark: "#808D86"
-  accent-dark: "#FFFFFF0A"
+  accent-dark: "#FFFFFF14"
   accent-foreground-dark: "#ECF1EE"
   destructive-dark: "#EF938E"
   border-dark: "#DDEFE51A"
@@ -807,7 +807,8 @@ dark value (`-dark` in the tokens above).
 | Running text | `body` | `#404944` | `#CAD4CE` |
 | Secondary text, placeholders | `muted-foreground`, `placeholder` | `#5E6B64` | `#808D86` |
 | Disabled text | `disabled` | `#A4B0AA` | `#5E6B64` |
-| Hover, menu highlight | `accent` (alias `hover`) | `#ECF1EE` | white 4% |
+| Hover | `hover` | `#ECF1EE` | white 4% |
+| Menu highlight | `accent` | `#ECF1EE` | white 8% |
 | Filled secondary (badges) | `secondary` | `#ECF1EE` | `#242A27` |
 | Selected row, item, chip or tab | `active` | `#F3F9F6` | white 8% |
 | Lines | `border` (alias `line`) | `#E2E9E5` | `#DDEFE51A` |
@@ -1028,7 +1029,9 @@ padding holds 32 segments at 6px radius; the active segment is white with a
 line (`active` in dark mode).
 
 **Menus.** Popovers and menus have 4 padding, so their 8px items fit the 12px
-container. Items highlight with `accent`. The command menu is 680 wide, with
+container. Items highlight with `accent`: the hover colour in light mode, the
+active step (white 8%) in dark mode, because the highlight is the keyboard
+selection. The command menu is 680 wide, with
 group labels in `app-table-head` and rows that run edge to edge without
 radius. Tooltips are inverted (`foreground` with `background` text),
 `app-caption`, 8px radius, 4 / 8 padding.

@@ -1976,7 +1976,7 @@ export const THEME = {
     "secondary-foreground": "#ECF1EE",
     "muted": "#171C1A",
     "muted-foreground": "#808D86",
-    "accent": "#FFFFFF0A",
+    "accent": "#FFFFFF14",
     "accent-foreground": "#ECF1EE",
     "destructive": "#EF938E",
     "border": "#DDEFE51A",
