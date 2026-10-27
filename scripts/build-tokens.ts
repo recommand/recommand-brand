@@ -496,6 +496,8 @@ ${lines(byType("letterSpacing").map((t) => [t.name, resolve(t.name)]))}
 
   /* Generic names a brand-neutral UI kit reads (its theme contract). */
   --font-weight-button: ${BUTTON_WEIGHT};
+  --font-weight-title: 600;
+${contractType("button-sm", "app-button-sm")}
 ${contractType("micro", "app-micro")}
 ${contractType("table-head", "app-table-head")}
 
