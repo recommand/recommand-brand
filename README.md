@@ -12,10 +12,54 @@ The package is distributed from Git. Pin a commit so updates are deliberate:
 "@recommand/brand": "github:recommand/recommand-brand#<commit>"
 ```
 
+To update, put a newer commit in the dependency, run `bun install` and commit
+the manifest with the lockfile.
+
 In a Bun or npm workspace you can also add the repository as a git submodule
 under `packages/` and depend on it with `"@recommand/brand": "workspace:*"`.
 
 ## Use
+
+How you load the theme depends on the project:
+
+- **An app on the Recommand framework** (the Console, Platform): the
+  deployment names the stylesheets and the app identity in its package.json,
+  and the framework loads them. See "In a Recommand framework app" below.
+- **A website or any other Tailwind CSS v4 project** (the website): import
+  the stylesheets yourself. See "Tailwind CSS and shadcn/ui".
+- **The documentation site** (fumadocs): import them, then map fumadocs'
+  own colour variables to the brand roles. See "In fumadocs".
+
+### In a Recommand framework app
+
+Core's components are brand-neutral: they read a fixed set of names (the
+theme contract, described in core's `THEMING.md`) with neutral defaults. This
+theme sets those names. The deployment lists it under `recommand` in its root
+package.json, and the framework loads it after core's defaults:
+
+```json
+"recommand": {
+  "theme": ["@recommand/brand/fonts.css", "@recommand/brand/theme.css"],
+  "app": {
+    "name": "Recommand",
+    "favicon": "@recommand/brand/logo/icons/console-32.svg",
+    "logo": "@recommand/brand/logo/recommand-console-evergreen.svg",
+    "logoDark": "@recommand/brand/logo/recommand-console-white.svg",
+    "sidebarLogo": "@recommand/brand/logo/recommand-console-white.svg"
+  }
+}
+```
+
+`app` is the app identity: the product name, favicon and logos (the
+framework's `lib/app-identity.ts` lists every field, including the support
+address and the email logo and accent). Do not import the stylesheets in an
+app package yourself. An app chooses the sidebar theme by setting
+`data-sidebar-theme` through core's `sidebar.theme` UI config.
+
+When core needs a new name, add it to core's contract first, with a neutral
+default, then set it here: an alias of an existing role in `ALIASES` or a type
+role through `contractType()` in `scripts/build-tokens.ts`, and the name in the
+contract test in `test/theme.test.ts`.
 
 ### Tailwind CSS and shadcn/ui
 
@@ -61,6 +105,41 @@ as aliases of the roles above.
 border colour, a solid 2px focus ring, the page colours on `body`, 600
 headings, mono for code and the placeholder colour. If your project already has one from `shadcn init`,
 remove it.
+
+On the web, use the web roles (`text-web-body`, `h-control-web`,
+`h-topbar-web`) rather than the app roles; DESIGN.md says which is which.
+For components, either adapt your own shadcn/ui components with the list in
+DESIGN.md under "Using shadcn/ui", or install core's components from its
+shadcn registry (`registry/README.md` in core), which already follow it. If
+your bundler does not rewrite the font URLs in `fonts.css`, load the files in
+`@recommand/brand/fonts/` with your framework's font loader instead, such as
+`next/font/local`.
+
+### In fumadocs
+
+fumadocs-ui reads its own colour variables (`--color-fd-background`,
+`--color-fd-primary`, ...). Import its stylesheets, then this theme, then set
+each of them from the brand role of the same meaning:
+
+```css
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "@recommand/brand/theme.css";
+@import "@recommand/brand/fonts.css";
+
+:root,
+.dark {
+  --color-fd-background: var(--background);
+  --color-fd-foreground: var(--foreground);
+  --color-fd-primary: var(--primary);
+  --color-fd-primary-foreground: var(--primary-foreground);
+  --color-fd-muted: var(--muted);
+  --color-fd-muted-foreground: var(--muted-foreground);
+  --color-fd-border: var(--border);
+  /* and so on for every --color-fd-* variable in fumadocs-ui/css/lib/default-colors.css */
+}
+```
 
 ### Tokens in TypeScript
 
