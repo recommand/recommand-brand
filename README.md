@@ -226,6 +226,9 @@ are built from the upstream variable fonts with `scripts/build-fonts.py`.
 
 ## Licences
 
-Schibsted Grotesk and Geist Mono are licensed under the SIL Open Font License
-1.1; see `fonts/OFL-*.txt`. The Recommand name and logo are trademarks of
-Recommand and are not covered by an open licence.
+The code, design tokens and stylesheets are licensed under the Apache License
+2.0; see `LICENSE`. The Recommand name and logos, including `logo/` and the
+components in `src/logo/`, are trademarks of Recommand and are not covered by
+an open licence. Schibsted Grotesk and Geist Mono are licensed under the SIL
+Open Font License 1.1; see `fonts/OFL-*.txt`. `NOTICE` sets out these
+exceptions.

@@ -1,0 +1,14 @@
+Recommand brand
+Copyright 2026 BRBX
+
+This repository is licensed under the Apache License, Version 2.0 (see
+LICENSE), with two exceptions:
+
+- The Recommand name and logos, including the files in logo/ and the
+  components in src/logo/ that draw them. They identify Recommand and its
+  products and are not licensed under the Apache License or any other open
+  licence. Referring to Recommand by name is fine. Using the name or logos
+  for other products, or in a way that suggests Recommand endorses or is
+  affiliated with your work, is not.
+- The fonts in fonts/, Schibsted Grotesk and Geist Mono. They remain under
+  the SIL Open Font License 1.1; see fonts/OFL-*.txt.
