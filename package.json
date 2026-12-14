@@ -2,6 +2,7 @@
   "name": "@recommand/brand",
   "version": "1.0.0-alpha.0",
   "description": "Recommand brand: design tokens, Tailwind/shadcn theme, fonts and logo.",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "main": "./src/index.ts",
